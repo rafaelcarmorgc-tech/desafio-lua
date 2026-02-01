@@ -1,10 +1,11 @@
 os.execute("chcp 65001")
 
 --Criatura
-local monsterName <const> = "Zombie"
-local description <const> = "Um monstro de sangue frio que tenta te matar com suas mãos."
-local drop <const> = "Carne Podre"
+local monsterName <const> = "Creeper"
+local description <const> = "Um monstro de foco em explosão, toma cuidado."
+local drop <const> = "Pólvora"
 local favoriteTime <const> = "Noturno"
+local chanceDrop <const> = 1
 
 -- Atributos
 local atackAtribute = 10
@@ -40,7 +41,7 @@ local function rarityGeral(raridade)
     local rarityNon = "⬛"
     local totalRarity = ""
 
-    for i = 1, 10, 1 do
+    for i = 1, 5, 1 do
         if i <= raridade then
             totalRarity = totalRarity .. rarityFull
         else
@@ -56,17 +57,17 @@ print("|")
 print("|" .. monsterName)
 print("|" .. description)
 print("| Emoji Favorito: ")
-print("| Drop:" .. drop)
+print("| Drop:" .. rarityGeral(chanceDrop))
 print("| Tempo:" .. favoriteTime)
 print("|")
 print("| Atributos:")
-print("|    Ataque:        " )
-print("|    Defesa:        " )
-print("|    Time:          " )
-print("|    Range:         " )
-print("|    Inteligência:  " )
-print("|    Mortalidade:   " )
-print("|    Defesa:        " )
-print("|    Vida:          " )
+print("|    Ataque:        " .. getProgressBar(atackAtribute))
+print("|    Defesa:        " .. getProgressBar(defenseAtribute))
+print("|    Time:          " .. getProgressBar(timeAtribute))
+print("|    Range:         " .. getProgressBar(rangeAtribute))
+print("|    Inteligência:  " .. getProgressBar(inteligenceAtribute))
+print("|    Mortalidade:   " .. getProgressBar(mortalityAtribute))
+print("|    Defesa:        " .. getProgressBar(defenseAtribute))
+print("|    Vida:          " .. getProgressBar(life))
 print("|")
 print("===================================")
